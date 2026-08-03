@@ -1,0 +1,9 @@
+node_modules/
+.env
+data/*.json
+out/*
+!out/.gitkeep
+!data/.gitkeep
+
+# Sealed pack, rebuilt by npm run package. Never a source of truth.
+LeadGenLaunchpad_v*.zip
