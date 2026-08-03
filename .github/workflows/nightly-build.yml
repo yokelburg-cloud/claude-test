@@ -1,0 +1,38 @@
+name: Nightly pack build
+
+on:
+  schedule:
+    - cron: '0 1 * * *'      # 01:00 UTC, so it is finished before you wake up
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: sudo apt-get update && sudo apt-get install -y pandoc zip
+      - run: npm ci
+      - name: Pull intake, gather evidence, build, QA
+        env:
+          TYPEFORM_TOKEN: ${{ secrets.TYPEFORM_TOKEN }}
+        run: npm run all
+      - name: Upload packs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: launchpad-packs
+          path: |
+            out/**
+            LeadGenLaunchpad_v0.7_AllClients.zip
+      - name: Open an issue if QA failed
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: `Nightly build failed QA on ${new Date().toDateString()}`,
+              body: 'The nightly build did not pass the quality gate. Download the artifact and read out/QA-REPORT.md.'
+            })

@@ -1,0 +1,17 @@
+{
+  "name": "wac-launchpad",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Lead Gen Launchpad client pack generator for The Wealthy Advisers Club",
+  "scripts": {
+    "intake": "node scripts/fetch-intake.js",
+    "evidence": "node scripts/site-evidence.js",
+    "build": "node src/clients/sunnybank.js && node src/clients/build2.js && node src/clients/b1.js && node src/clients/b2.js && node src/clients/b3.js && node src/clients/b4.js",
+    "qa": "node scripts/qa.js",
+    "package": "node scripts/package.js",
+    "all": "npm run intake && npm run evidence && npm run build && npm run qa && npm run package"
+  },
+  "dependencies": {
+    "docx": "^9.0.0"
+  }
+}
